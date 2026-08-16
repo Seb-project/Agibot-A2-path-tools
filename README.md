@@ -11,7 +11,17 @@ The usual workflow is to design a path in the creator, adapt or run its exported
 
 ## Screenshots
 
-Screenshots are not included yet. The requested images and exact filenames are listed in [`docs/screenshots/README.md`](docs/screenshots/README.md). Once those two PNG files are added, they can be embedded here.
+### Path creator
+
+![Trajectory Studio showing a designed path, the AgiBot model, curve controls, and motion graphs](docs/screenshots/path-creator.png)
+
+Trajectory Studio provides the 3D design viewport, curve and timing controls, playback, safety warnings, and motion graphs in one window.
+
+### Executed-path visualiser
+
+![Executed-path visualiser comparing desired and actual robot-hand paths](docs/screenshots/executed-path-visualiser.png)
+
+The standalone visualiser animates the logged desired and actual positions and displays the current Cartesian tracking error.
 
 ## Requirements
 
@@ -104,7 +114,45 @@ Use **File → Export** for runnable or tabular output:
 | Standalone Python | Curve formulas, or exact samples for spline paths | Reproduce the designed trajectory without the GUI project |
 | AgiBot Bézier script | One cubic Bézier command using relative or absolute coordinates | Adapt for the AgiBot controller repository |
 
-The AgiBot export is enabled only for a four-point cubic Bézier curve. Relative coordinates based on the robot's current right-hand position are the default. Generated AgiBot scripts require the operator to type `FOLLOW CURVE` before sending a command; keep that confirmation in place and verify the imports and controller API against the exact controller repository used on the robot.
+The AgiBot export is enabled only for a four-point cubic Bézier curve. Relative coordinates based on the robot's current right-hand position are the default. Generated AgiBot scripts require the operator to type `FOLLOW CURVE` before sending a command; keep that confirmation in place and verify the imports and controller API against the exact controller repository used on the robot. For `RobomaestroFinal`, prefer the JSON workflow below.
+
+### Use with the RobomaestroFinal arm controller
+
+The path creator is designed to supply curves to [`RobomaestroFinal/arm_controller_fast`](https://github.com/Seb-project/RobomaestroFinal/tree/main/arm_controller_fast). The creator can run on a development computer; the controller instructions and hardware example run on the A2 X86 through the repository's normal Remote SSH workflow.
+
+1. Design and preview the curve here. Coordinates must use the robot URDF's `base_link` frame in metres: +X forward, +Y robot-left, and +Z upward.
+2. For direct controller compatibility, select **Linear**, **Ease in**, **Ease out**, or **Ease in-out** timing. The controller does not currently accept the creator's `smoothstep` or `quintic_smoothstep` JSON names.
+3. Choose **File → Save Project** and save the resulting `.trajectory.json` file.
+4. Copy that JSON into the controller checkout, normally under `arm_controller_fast/examples/`:
+
+   ```bash
+   cp path/to/my-path.trajectory.json \
+     path/to/RobomaestroFinal/arm_controller_fast/examples/
+   ```
+
+5. Open [`arm_controller_fast/examples/follow_json_curve.py`](https://github.com/Seb-project/RobomaestroFinal/blob/main/arm_controller_fast/examples/follow_json_curve.py) and point it at the copied file:
+
+   ```python
+   CURVE_JSON = None
+   CURVE_JSON_FILE = PROJECT_ROOT / "examples" / "my-path.trajectory.json"
+
+   ARM_SIDE = "right"
+   CURVE_SOURCE_SIDE = "right"
+   ```
+
+   `ARM_SIDE` selects the arm to command. `CURVE_SOURCE_SIDE` identifies the side for which the path was authored. For example, selecting the left arm with a right-authored curve reflects the path across the robot's XZ centre plane. Set `CURVE_SOURCE_SIDE = None` when the JSON already contains coordinates for the selected arm.
+
+6. On the robot, follow the setup, action-selection, safety, and execution instructions in the [`arm_controller_fast` README](https://github.com/Seb-project/RobomaestroFinal/blob/main/arm_controller_fast/README.md). From that folder, the JSON example is started with:
+
+   ```bash
+   python3 examples/follow_json_curve.py
+   ```
+
+The controller reconstructs the curve, plans and validates the complete approach and outward joint trajectory before sending the first command, and may lengthen the requested duration to satisfy joint velocity, acceleration, and jerk limits. Review its printed plan and retain its typed confirmation step.
+
+Use a built-in curve for this direct copy-over workflow. The controller's trust-gated **Custom Python** format is separate from the creator's restricted custom-expression editor and should not be treated as automatically interchangeable.
+
+After execution, `arm_controller_fast` writes a timestamped CSV under its `logs/` directory. Copy that log back to this repository and either import it into Trajectory Studio or open it with the executed-path visualiser described in [Part 2](#part-2-executed-path-visualiser).
 
 ### Overlay an execution log in the creator
 
