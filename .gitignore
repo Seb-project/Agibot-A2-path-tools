@@ -1,0 +1,12 @@
+.DS_Store
+.pytest_cache/
+.venv/
+__pycache__/
+*.py[cod]
+
+# Generated visualiser output
+*.gif
+*.mp4
+
+# Unused high-resolution source meshes
+meshes/*_ori.STL

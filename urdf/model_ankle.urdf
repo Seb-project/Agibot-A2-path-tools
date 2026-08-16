@@ -1,0 +1,435 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- This URDF was automatically created by SolidWorks to URDF Exporter! Originally created by Stephen Brawner (brawner@gmail.com)
+     Commit Version: 1.6.0-4-g7f85cfe  Build Version: 1.6.7995.38578
+     For more information, please see http://wiki.ros.org/sw_urdf_exporter -->
+<robot name="raise_a2_t2d0_flagship_lower_limb">
+  <link name="base_link">
+    <inertial>
+      <origin xyz="-0.06763423 0.00003207 0.17664310" rpy="0 0 0" />
+      <mass value="21.45208142" />
+      <inertia ixx="1.04456454" iyy="1.00539794" izz="0.28939241" ixy="-0.00009037" ixz="-0.04801158" iyz="0.00001611"/>
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>  
+        <mesh filename="package://robot_model/meshes/raise_a2_t2d0/body.STL" />
+      </geometry>
+      <material name="">
+        <color rgba="0.8 0.4 0 1" />
+      </material>
+    </visual>
+  </link>
+
+  <!-- left leg -->
+  <link name="left_hip_roll">
+    <inertial>
+      <origin xyz="0.00011252 0.02130615 -0.07465143" rpy="0 0 0" />
+      <mass value="2.39059365" />
+      <inertia ixx="0.00381223" iyy="0.00368166" izz="0.00334373" ixy="-0.00000253" ixz="0.00000433" iyz="0.00019809"/>
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="package://robot_model/meshes/raise_a2_t2d0/left_leg_hip_roll.STL" />
+      </geometry>
+      <material name="">
+        <color rgba="1 0.4 0.4 1" />
+      </material>
+    </visual>
+  </link>
+  <joint name="idx01_left_hip_roll" type="fixed">
+    <origin xyz="-0.0808 0.105 -0.0652" rpy="0.7854 0 1.5708" />
+    <parent link="base_link" />
+    <child link="left_hip_roll" />
+    <axis xyz="0 0 1" />
+    <limit lower="-0.698" upper="0.698" effort="120" velocity="12" />
+  </joint>
+
+  <link name="left_hip_yaw">
+    <inertial>
+      <origin xyz="-0.00012288 0.01576460 0.10828703" rpy="0 0 0" />
+      <mass value="3.79911511" />
+      <inertia ixx="0.00941292" iyy="0.01442888" izz="0.00698406" ixy="0.00000766" ixz="0.00000238" iyz="-0.00055185"/>
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="package://robot_model/meshes/raise_a2_t2d0/left_leg_hip_yaw.STL" />
+      </geometry>
+      <material name="">
+        <color rgba="1 1 0.4 1" />
+      </material>
+    </visual>
+  </link>
+  <joint name="idx02_left_hip_yaw" type="fixed">
+    <origin xyz="0 -0.017 -0.0682" rpy="1.5708 -1.5708 0" />
+    <parent link="left_hip_roll" />
+    <child link="left_hip_yaw" />
+    <axis xyz="0 0 1" />
+    <limit lower="-1.57" upper="1.57" effort="120" velocity="12" />
+  </joint>
+
+  <link name="left_hip_pitch">
+    <inertial>
+      <origin xyz="-0.06896499 0.00683561 0.01836785" rpy="0 0 0" />
+      <mass value="6.59995539" />
+      <inertia ixx="0.02012736" iyy="0.09569175" izz="0.10079741" ixy="0.00587165" ixz="-0.00801950" iyz="0.00087675"/>
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="package://robot_model/meshes/raise_a2_t2d0/left_leg_hip_pitch.STL" />
+      </geometry>
+      <material name="">
+        <color rgba="0.4 1 0.4 1" />
+      </material>
+    </visual>
+  </link>
+  <joint name="idx03_left_hip_pitch" type="fixed">
+    <origin xyz="0 -0.020 0.1205" rpy="1.5708 0.7854 0" />
+    <parent link="left_hip_yaw" />
+    <child link="left_hip_pitch" />
+    <axis xyz="0 0 1" />
+    <limit lower="-1.919862144" upper="0.78539815" effort="140" velocity="12" />
+  </joint>
+
+  <link name="left_tarsus">
+    <inertial>
+      <origin xyz="-0.17193737 0.00514409 -0.00002251" rpy="0 0 0" />
+      <mass value="3.15969232" />
+      <inertia ixx="0.00313238" iyy="0.02881639" izz="0.03002605" ixy="-0.00082335" ixz="0.00034898" iyz="-0.00000115"/>
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="package://robot_model/meshes/raise_a2_t2d0/left_leg_knee.STL" />
+      </geometry>
+      <material name="">
+        <color rgba="0 0.5 1 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin rpy="0 0 0" xyz="-0.2 0 0"/>
+      <geometry>
+        <box size="0.38 0.12 0.08"/>
+      </geometry>
+    </collision>
+  </link>
+  <joint name="idx04_left_tarsus" type="fixed">
+    <origin xyz="-0.34 0 0" rpy="0 0 0" />
+    <parent link="left_hip_pitch" />
+    <child link="left_tarsus" />
+    <axis xyz="0 0 1" />
+    <limit lower="-0.087266461" upper="2.443460911" effort="140" velocity="12" />
+  </joint>
+
+  <link name="left_toe_pitch">
+    <inertial>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <mass value="0.08772028" />
+      <inertia ixx="0.00001572" iyy="0.00001128" izz="0.00001148" ixy="0.0" ixz="0.0" iyz="0.0"/>
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="package://robot_model/meshes/raise_a2_t2d0/left_leg_toe_pitch.STL" />
+      </geometry>
+      <material name="">
+        <color rgba="0.8 1.0 0.8 1" />
+      </material>
+    </visual>
+  </link>
+  <joint name="idx05_left_toe_pitch" type="revolute">
+    <origin xyz="-0.377 0 0" rpy="0 0 0" />
+    <parent link="left_tarsus" />
+    <child link="left_toe_pitch" />
+    <axis xyz="0 0 1" />
+    <limit lower="-1.047197533" upper="0.523598767" effort="50" velocity="12" />
+  </joint>
+
+  <link name="left_toe_roll">
+    <inertial>
+      <origin xyz="-0.04066379 0.00003136 0.03033884" rpy="0 0 0" />
+      <mass value="0.96093837" />
+      <inertia ixx="0.00574943" iyy="0.00535092" izz="0.00081244" ixy="0.00000013" ixz="0.00016852" iyz="-0.00000289"/>
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="package://robot_model/meshes/raise_a2_t2d0/left_leg_foot.STL" />
+      </geometry>
+      <material name="">
+        <color rgba="1 0.5 1 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin rpy="0.0 0.0 0.0" xyz="-0.05 0.0 0.05"/>
+      <geometry>
+        <box size="0.02 0.11 0.25"/>
+      </geometry>
+    </collision> 
+  </link>
+  <joint name="idx06_left_toe_roll" type="revolute">
+    <origin xyz="0 0 0" rpy="-1.5707963 0 0" />
+    <parent link="left_toe_pitch" />
+    <child link="left_toe_roll" />
+    <axis xyz="0 0 1" />
+    <limit lower="-0.488692182" upper="0.488692182" effort="50" velocity="12" />
+  </joint>
+
+  <!-- parallel left ankle -->
+  <link name="left_toe_A">
+    <inertial>
+      <origin xyz="0.00009121 -0.01877013 -0.00172194" rpy="0 0 0" />
+      <mass value="0.06362578" />
+      <inertia ixx="0.00004436" iyy="0.00001212" izz="0.00005103" ixy="-0.00000004" ixz="-0.00000004" iyz="-0.00000800" />
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="package://robot_model/meshes/raise_a2_t2d0/left_leg_rod1.STL"/>
+      </geometry>
+      <material name="">
+        <color rgba="1 0.4 0.4 1" />
+      </material>
+    </visual>
+  </link>
+  <joint name="idx05_01_left_toe_motorA" type="revolute">
+    <origin xyz="-0.138 0 -0.0315" rpy="0 0 0" />
+    <parent link="left_tarsus" />
+    <child link="left_toe_A" />
+    <axis xyz="0 0 1" />
+    <limit lower="-1.5708" upper="1.5708" effort="0" velocity="0" />
+  </joint>
+
+  <link name="left_toe_B">
+    <inertial>
+      <origin xyz="-0.00009121 -0.01877013 0.00172194" rpy="0 0 0" />
+      <mass value="0.06362578" />
+      <inertia ixx="0.00004436" iyy="0.00001212" izz="0.00005103" ixy="0.00000004" ixz="-0.00000004" iyz="0.000008" />
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="package://robot_model/meshes/raise_a2_t2d0/left_leg_rod2.STL"/>
+      </geometry>
+      <material name="">
+        <color rgba="1 0.4 0.4 1" />
+      </material>
+    </visual>
+  </link>
+  <joint name="idx06_01_left_toe_motorB" type="revolute">
+    <origin xyz="-0.232 0 0.0315" rpy="0 0 0" />
+    <parent link="left_tarsus" />
+    <child link="left_toe_B" />
+    <axis xyz="0 0 1" />
+    <limit lower="-1.5708" upper="1.5708" effort="0" velocity="0" />
+  </joint>
+
+  <!-- right leg -->
+  <link name="right_hip_roll">
+    <inertial>
+      <origin xyz="-0.00011252 0.02130615 -0.07465143" rpy="0 0 0" />
+      <mass value="2.39059365" />
+      <inertia ixx="0.00381223" iyy="0.00368166" izz="0.00334373" ixy="0.00000253" ixz="-0.00000433" iyz="0.00019809"/>
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="package://robot_model/meshes/raise_a2_t2d0/left_leg_hip_roll.STL" scale = '-1 1 1' />
+      </geometry>
+      <material name="">
+        <color rgba="1 0.4 0.4 1" />
+      </material>
+    </visual>
+  </link>
+  <joint name="idx07_right_hip_roll" type="fixed">
+    <origin xyz="-0.0808 -0.105 -0.0652" rpy="0.7854 0 1.5708" />
+    <parent link="base_link" />
+    <child link="right_hip_roll" />
+    <axis xyz="0 0 1" />
+    <limit lower="-0.698" upper="0.698" effort="120" velocity="12" />
+  </joint>
+
+  <link name="right_hip_yaw">
+    <inertial>
+      <origin xyz="-0.00012288 -0.01576460 0.10828703" rpy="0 0 0" />
+      <mass value="3.79911511" />
+      <inertia ixx="0.00941292" iyy="0.01442888" izz="0.00698406" ixy="-0.00000766" ixz="0.00000238" iyz="0.00055185"/>
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="package://robot_model/meshes/raise_a2_t2d0/left_leg_hip_yaw.STL" scale = '1 -1 1' />
+      </geometry>
+      <material name="">
+        <color rgba="1 1 0.4 1" />
+      </material>
+    </visual>
+  </link>
+  <joint name="idx08_right_hip_yaw" type="fixed">
+    <origin xyz="0 -0.017 -0.0682" rpy="1.5708 -1.5708 0" />
+    <parent link="right_hip_roll" />
+    <child link="right_hip_yaw" />
+    <axis xyz="0 0 1" />
+    <limit lower="-1.57" upper="1.57" effort="120" velocity="12" />
+  </joint>
+
+  <link name="right_hip_pitch">
+    <inertial>
+      <origin xyz="-0.06896499 0.00683561 -0.01836785" rpy="0 0 0" />
+      <mass value="6.59995539" />
+      <inertia ixx="0.02012736" iyy="0.09569175" izz="0.10079741" ixy="0.00587165" ixz="0.00801950" iyz="-0.00087675"/>
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="package://robot_model/meshes/raise_a2_t2d0/left_leg_hip_pitch.STL" scale = '1 1 -1' />
+      </geometry>
+      <material name="">
+        <color rgba="0.4 1 0.4 1" />
+      </material>
+    </visual>
+  </link>
+  <joint name="idx09_right_hip_pitch" type="fixed">
+    <origin xyz="0 0.020 0.1205" rpy="1.5708 0.7854 0" />
+    <parent link="right_hip_yaw" />
+    <child link="right_hip_pitch" />
+    <axis xyz="0 0 1" />
+    <limit lower="-1.919862144" upper="0.78539815" effort="140" velocity="12" />
+  </joint>
+
+  <link name="right_tarsus">
+    <inertial>
+      <origin xyz="-0.17193737 0.00514409 0.00002251" rpy="0 0 0" />
+      <mass value="3.15969232" />
+      <inertia ixx="0.00313238" iyy="0.02881639" izz="0.03002605" ixy="-0.00082335" ixz="-0.00034898" iyz="0.00000115"/>
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="package://robot_model/meshes/raise_a2_t2d0/left_leg_knee.STL" scale = '1 1 -1' />
+      </geometry>
+      <material name="">
+        <color rgba="0 0.5 1 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin rpy="0 0 0" xyz="-0.2 0 0"/>
+      <geometry>
+        <box size="0.38 0.12 0.08"/>
+      </geometry>
+    </collision>
+  </link>
+  <joint name="idx10_right_tarsus" type="fixed">
+    <origin xyz="-0.34 0 0" rpy="0 0 0" />
+    <parent link="right_hip_pitch" />
+    <child link="right_tarsus" />
+    <axis xyz="0 0 1" />
+    <limit lower="-0.087266461" upper="2.443460911" effort="140" velocity="12" />
+  </joint>
+
+  <link name="right_toe_pitch">
+    <inertial>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <mass value="0.08772028" />
+      <inertia ixx="0.00001572" iyy="0.00001128" izz="0.00001148" ixy="0.0" ixz="0.0" iyz="0.0"/>
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="package://robot_model/meshes/raise_a2_t2d0/left_leg_toe_pitch.STL" scale = '1 1 -1'/>
+      </geometry>
+      <material name="">
+        <color rgba="0.8 1.0 0.8 1" />
+      </material>
+    </visual>
+  </link>
+  <joint name="idx11_right_toe_pitch" type="revolute">
+    <origin xyz="-0.377 0 0" rpy="0 0 0" />
+    <parent link="right_tarsus" />
+    <child link="right_toe_pitch" />
+    <axis xyz="0 0 1" />
+    <limit lower="-1.047197533" upper="0.523598767" effort="50" velocity="12" />
+  </joint>
+
+  <link name="right_toe_roll">
+    <inertial>
+      <origin xyz="-0.04066379 -0.00003136 0.03033884" rpy="0 0 0" />
+      <mass value="0.96093837" />
+      <inertia ixx="0.00574943" iyy="0.00535092" izz="0.00081244" ixy="-0.00000013" ixz="0.00016852" iyz="0.00000289"/>
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="package://robot_model/meshes/raise_a2_t2d0/left_leg_foot.STL" scale = '1 -1 1' />
+      </geometry>
+      <material name="">
+        <color rgba="1 0.5 1 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin rpy="0.0 0.0 0.0" xyz="-0.05 0.0 0.05"/>
+      <geometry>
+        <box size="0.02 0.11 0.25"/>
+      </geometry>
+    </collision> 
+  </link>
+  <joint name="idx12_right_toe_roll" type="revolute">
+    <origin xyz="0 0 0" rpy="-1.5707963 0 0" />
+    <parent link="right_toe_pitch" />
+    <child link="right_toe_roll" />
+    <axis xyz="0 0 1" />
+    <limit lower="-0.488692182" upper="0.488692182" effort="50" velocity="12" />
+  </joint>
+
+  <!-- parallel right ankle -->
+  <link name="right_toe_A">
+    <inertial>
+      <origin xyz="-0.00009121 -0.01877013 0.00172194" rpy="0 0 0" />
+      <mass value="0.06362578" />
+      <inertia ixx="0.00004436" iyy="0.00001212" izz="0.00005103" ixy="0.00000004" ixz="-0.00000004" iyz="0.000008" />
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="package://robot_model/meshes/raise_a2_t2d0/left_leg_rod2.STL"/>
+      </geometry>
+      <material name="">
+        <color rgba="1 0.4 0.4 1" />
+      </material>
+    </visual>
+  </link>
+  <joint name="idx11_01_right_toe_motorA" type="revolute">
+    <origin xyz="-0.138 0 0.0315" rpy="0 0 0" />
+    <parent link="right_tarsus" />
+    <child link="right_toe_A" />
+    <axis xyz="0 0 1" />
+    <limit lower="-1.5708" upper="1.5708" effort="0" velocity="0" />
+  </joint>
+
+  <link name="right_toe_B">
+    <inertial>
+      <origin xyz="0.00009121 -0.01877013 -0.00172194" rpy="0 0 0" />
+      <mass value="0.06362578" />
+      <inertia ixx="0.00004436" iyy="0.00001212" izz="0.00005103" ixy="-0.00000004" ixz="-0.00000004" iyz="-0.00000800" />
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="package://robot_model/meshes/raise_a2_t2d0/left_leg_rod1.STL"/>
+      </geometry>
+      <material name="">
+        <color rgba="1 0.4 0.4 1" />
+      </material>
+    </visual>
+  </link>
+  <joint name="idx12_01_right_toe_motorB" type="revolute">
+    <origin xyz="-0.232 0 -0.0315" rpy="0 0 0" />
+    <parent link="right_tarsus" />
+    <child link="right_toe_B" />
+    <axis xyz="0 0 1" />
+    <limit lower="-1.5708" upper="1.5708" effort="0" velocity="0" />
+  </joint>
+
+</robot>

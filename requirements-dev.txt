@@ -1,0 +1,3 @@
+-r requirements.txt
+-r requirements-visualiser.txt
+pytest>=7.4

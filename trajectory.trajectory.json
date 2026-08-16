@@ -1,0 +1,83 @@
+{
+  "version": 1,
+  "curve_type": "Cubic B\u00e9zier",
+  "curve_parameters": {
+    "control_points": [
+      [
+        -0.0287,
+        -0.3103,
+        -0.1532
+      ],
+      [
+        0.05,
+        -0.3103,
+        -0.1532
+      ],
+      [
+        0.1,
+        -0.3103,
+        -0.1532
+      ],
+      [
+        0.15,
+        -0.3103,
+        -0.1532
+      ]
+    ],
+    "reverse": false
+  },
+  "control_points": [
+    [
+      -0.0287,
+      -0.3103,
+      -0.1532
+    ],
+    [
+      0.05,
+      -0.3103,
+      -0.1532
+    ],
+    [
+      0.1,
+      -0.3103,
+      -0.1532
+    ],
+    [
+      0.15,
+      -0.3103,
+      -0.1532
+    ]
+  ],
+  "start_position": [
+    -0.0287,
+    -0.3103,
+    -0.1532
+  ],
+  "timing_profile": "linear",
+  "duration_s": 5.0,
+  "sample_count": 301,
+  "workspace_limits": {
+    "workspace_enabled": true,
+    "x_min": 0.2,
+    "x_max": 0.8,
+    "y_min": -0.6,
+    "y_max": 0.3,
+    "z_min": 0.2,
+    "z_max": 1.4
+  },
+  "safety_limits": {
+    "kinematic_limits_enabled": true,
+    "max_speed": 0.25,
+    "max_acceleration": 1.0
+  },
+  "display_options": {
+    "show_velocity": true,
+    "show_acceleration": false,
+    "show_frame": false,
+    "show_workspace": true,
+    "show_outside": true,
+    "show_control_points": true,
+    "show_grid": true,
+    "drag_control_points": false
+  }
+}

@@ -1,0 +1,117 @@
+{
+  "version": 1,
+  "curve_type": "Multi-point spline",
+  "curve_parameters": {
+    "control_points": [
+      [
+        -0.0287,
+        -0.3103,
+        -0.1532
+      ],
+      [
+        0.0,
+        -0.6,
+        0.1
+      ],
+      [
+        0.0,
+        -0.6,
+        0.45
+      ],
+      [
+        0.0,
+        -0.25,
+        0.8
+      ],
+      [
+        0.0,
+        -0.1,
+        0.77
+      ],
+      [
+        0.0,
+        -0.25,
+        0.8
+      ],
+      [
+        0.0,
+        -0.35,
+        0.77
+      ]
+    ],
+    "closed": false,
+    "reverse": false
+  },
+  "control_points": [
+    [
+      -0.0287,
+      -0.3103,
+      -0.1532
+    ],
+    [
+      0.0,
+      -0.6,
+      0.1
+    ],
+    [
+      0.0,
+      -0.6,
+      0.45
+    ],
+    [
+      0.0,
+      -0.25,
+      0.8
+    ],
+    [
+      0.0,
+      -0.1,
+      0.77
+    ],
+    [
+      0.0,
+      -0.25,
+      0.8
+    ],
+    [
+      0.0,
+      -0.35,
+      0.77
+    ]
+  ],
+  "start_position": [
+    -0.0287,
+    -0.3103,
+    -0.1532
+  ],
+  "timing_profile": "linear",
+  "duration_s": 6.0,
+  "sample_count": 900,
+  "orientation_mode": "free",
+  "workspace_limits": {
+    "workspace_enabled": true,
+    "x_min": -0.55289,
+    "x_max": 0.5025,
+    "y_min": -0.71201,
+    "y_max": 0.71218,
+    "z_min": -0.17216,
+    "z_max": 0.85286
+  },
+  "safety_limits": {
+    "kinematic_limits_enabled": true,
+    "max_speed": 1.0,
+    "max_acceleration": 1.0
+  },
+  "display_options": {
+    "show_robot": true,
+    "show_velocity": true,
+    "show_acceleration": false,
+    "show_frame": false,
+    "show_workspace": true,
+    "show_outside": true,
+    "show_control_points": true,
+    "show_grid": true,
+    "drag_control_points": false,
+    "workspace_mode": "palm_free"
+  }
+}
